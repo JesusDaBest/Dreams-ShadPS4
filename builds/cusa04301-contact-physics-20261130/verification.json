@@ -1,0 +1,25 @@
+{
+  "core_sha256": "8003a180a2580d91a408d1040b2a96a7aedc5ae3f934804dd53e83f2b94e3009",
+  "game": "CUSA04301 v2.64",
+  "private_regression": {
+    "simulation_samples": 77,
+    "duration_seconds": 39.27,
+    "nonfinite_samples": 0,
+    "start_xyz": [
+      2.131671667098999,
+      2.6079862117767334,
+      1.3282475471496582
+    ],
+    "rest_xyz": [
+      2.1363351345062256,
+      0.33308327198028564,
+      1.330497145652771
+    ],
+    "rest_velocity": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "fresh_launcher_checks": 4
+}

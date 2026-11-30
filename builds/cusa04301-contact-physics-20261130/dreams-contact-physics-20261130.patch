@@ -1,0 +1,47 @@
+--- a/src/shader_recompiler/frontend/translate/vector_memory.cpp
++++ b/src/shader_recompiler/frontend/translate/vector_memory.cpp
+@@ -304,13 +304,32 @@
+                               ir.GetScalarReg(sharp + 2), ir.GetScalarReg(sharp + 3));
+     const IR::VectorReg src_reg{inst.src[1].code};
+ 
++    // A rejected RefreshContact row publishes 1e10 in point A.w. If its
++    // unused points are non-finite the guest still uses them to construct
++    // a constraint, contaminating the body's velocity even with a zero normal.
++    // Keep the rejection marker and every accepted contact intact.
++    const u32 inst_pc = pc - inst.length;
++    const bool refresh_point_store =
++        info.pgm_hash == 0x6a7e1109 && !buffer_info.typed && num_dwords == 4 &&
++        scalar_width == 32 &&
++        ((inst_pc == 0xa64 && inst.src[1].code == 8) ||
++         (inst_pc == 0xa6c && inst.src[1].code == 0));
+     boost::container::static_vector<IR::Value, 4> comps;
+     for (u32 i = 0; i < num_dwords; i++) {
+         const auto src_reg_i = src_reg + i;
+         if (buffer_info.typed) {
+             comps.push_back(ir.GetVectorReg<IR::F32>(src_reg_i));
+         } else {
+-            comps.push_back(ir.GetVectorReg<IR::U32>(src_reg_i));
++            const IR::U32 value = ir.GetVectorReg<IR::U32>(src_reg_i);
++            if (refresh_point_store && i < 3) {
++                const auto rejected = ir.IEqual(ir.GetVectorReg<IR::U32>(IR::VectorReg{3}),
++                                                ir.Imm32(0x519502f9u));
++                const auto nonfinite = ir.IEqual(
++                    ir.BitwiseAnd(value, ir.Imm32(0x7f800000u)), ir.Imm32(0x7f800000u));
++                comps.push_back(ir.Select(ir.LogicalAnd(rejected, nonfinite), ir.Imm32(0u), value));
++            } else {
++                comps.push_back(value);
++            }
+         }
+     }
+     if (buffer_info.typed) {
+--- a/src/video_core/renderer_vulkan/vk_pipeline_serialization.cpp
++++ b/src/video_core/renderer_vulkan/vk_pipeline_serialization.cpp
+@@ -688,7 +688,7 @@
+             LOG_WARNING(Render, "Private shader cache requires an absolute path; cache disabled");
+             return;
+         }
+-        const auto cache_path = root / "build-248ff74e40aa80036261f9ba793be251555387af6bdc7795ab5eb3cf266f2117-cache-v4";
++        const auto cache_path = root / "build-248ff74e40aa80036261f9ba793be251555387af6bdc7795ab5eb3cf266f2117-cache-v4-contact1";
+         std::error_code error;
+         std::filesystem::create_directories(cache_path, error);
+         if (error || !std::filesystem::is_directory(cache_path, error)) {
