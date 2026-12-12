@@ -103,3 +103,6 @@ builds/cusa04301-automatic-vr-20261121/*.patch -text whitespace=-blank-at-eol,-b
 
 builds/cusa04301-contact-physics-20261130/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 builds/cusa04301-contact-physics-20261130/*.patch -text whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab
+
+builds/cusa04301-sculpt-performance-20261212/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+builds/cusa04301-sculpt-performance-20261212/*.patch -text whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab

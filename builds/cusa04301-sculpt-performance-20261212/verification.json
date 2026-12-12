@@ -1,0 +1,167 @@
+{
+  "core_sha256": "f99c761864ae71bde76f0fd6a924b67391b55a873933976132058db31085692f",
+  "game": "CUSA04301 v2.64",
+  "private_candidate_checks": {
+    "negative_blend_atlas_samples": 166936,
+    "negative_blend_wrong_signs": 0,
+    "converted_paintings_with_fill": 6,
+    "converted_paintings_checked": 6,
+    "tren_35s_comparison": {
+      "scope": "Two runs in the same private build. Rates vary by device and scene.",
+      "paths_disabled": {
+        "render_fps": 28.46,
+        "game_fps": 27.12
+      },
+      "paths_enabled": {
+        "render_fps": 34.26,
+        "game_fps": 29.12
+      }
+    }
+  },
+  "release_build_checks": {
+    "modules": {
+      "compact.original": {
+        "sha256": "eba106b1f7a8dbae35e1f08c75b40551dec57f8c3182e37a5c3a0438d1a7fba0",
+        "length": 85248,
+        "type": "fingerprint"
+      },
+      "compact.classify": {
+        "sha256": "c4d802bcf27b9beb4bfc820d334838a8516cfe093cf57a3f0a38c39949d25aa9",
+        "length": 83143,
+        "type": "runtime transform",
+        "remaps": 0,
+        "literal_words": 88
+      },
+      "compact.finish": {
+        "sha256": "83ae5ced73c3bd4e5ab6c4509ced2c271862b661a45d724b86ed62e966309d1f",
+        "length": 1752,
+        "type": "helper"
+      },
+      "brush.guest_words": {
+        "sha256": "34d75371a61a3c2bbae50b7d41086f7b5e1df67c7edb8c580886cc4953945751",
+        "length": 7108,
+        "type": "fingerprint"
+      },
+      "brush.serial_words": {
+        "sha256": "8c048fcee8d74f5cfa7f49b9053a9eeb5230f247501f45a4090b9260eb5cbc90",
+        "length": 7219,
+        "type": "runtime transform",
+        "remaps": 204,
+        "literal_words": 214
+      },
+      "brush.guard_words": {
+        "sha256": "b83d5963a4a8950ec02f39caf8429fca20aba0b1582a6d7c66677ead82ff1f22",
+        "length": 1338,
+        "type": "helper"
+      },
+      "brush.noop_words": {
+        "sha256": "6f47438a6eba1d69c8a8f99f3bfb3b518726634f793dfbdf10c346f7a68e6bf5",
+        "length": 70,
+        "type": "helper"
+      },
+      "queue.queue_b535c6c8_0": {
+        "sha256": "1a2105786c827d438a03331a3ed91c3bd97bf8aa82cecd1a42201c4ce63a978f",
+        "length": 24399,
+        "type": "fingerprint"
+      },
+      "queue.queue_b535c6c8_1": {
+        "sha256": "91daf4527db9c79b5a96e263f0ae68093ab8c43b38bd1145126bbba720ebb05b",
+        "length": 24636,
+        "type": "runtime transform",
+        "remaps": 998,
+        "literal_words": 377
+      },
+      "queue.queue_b535c6c8_low_0": {
+        "sha256": "f36c018c0174f4f290cd47c0c59fc2a033bdf2e059a95aa120c65acaf4a90377",
+        "length": 24399,
+        "type": "fingerprint"
+      },
+      "queue.queue_b535c6c8_low_1": {
+        "sha256": "91e40e8ed697b40f354f65717a7019edb97c266140d2a15cfab719a76290131c",
+        "length": 24636,
+        "type": "runtime transform",
+        "remaps": 998,
+        "literal_words": 377
+      },
+      "queue.queue_692f0f7f_0": {
+        "sha256": "fee0005cd22a61c7cfe3d520ef058c1a1d1a23b4366519cbba4bb79580fd3002",
+        "length": 18127,
+        "type": "fingerprint"
+      },
+      "queue.queue_692f0f7f_1": {
+        "sha256": "a732c2267c938b6edadb00e47445712c18f476164713b8892de27fdece0cbaa2",
+        "length": 18364,
+        "type": "runtime transform",
+        "remaps": 844,
+        "literal_words": 348
+      },
+      "sculpt.guest": {
+        "sha256": "fc90525dc68caa4cb3c8bc8ef12006daf426b8010b6e12b9400d562ba91c72c3",
+        "length": 90002,
+        "type": "fingerprint"
+      },
+      "sculpt.own": {
+        "sha256": "9376ee231e7a38f2d863abc036458220362ad2b6b492244abaf49c23bfe9c495",
+        "length": 89876,
+        "type": "runtime transform",
+        "remaps": 4608,
+        "literal_words": 811
+      },
+      "d8.guest_source": {
+        "sha256": "406a77260ada333b82495df9a1e4f42fce0e5911230ecb0dacbfb82fe6374d9f",
+        "length": 1701,
+        "type": "fingerprint"
+      },
+      "d8.count_words": {
+        "sha256": "543b10971707be5cd510d3699e25d28115544f16d535ae68da2d8d66f17c6a8f",
+        "length": 973,
+        "type": "helper"
+      },
+      "d8.scatter_words": {
+        "sha256": "0b9514812b007015105397471429163fee40971df40f02cb48d7aa5d2ddd0768",
+        "length": 1745,
+        "type": "helper"
+      },
+      "sun.guest_source": {
+        "sha256": "cc7bb0bd140a8c706288b9b1f751ba87dde320059d5b07fa3e2cd6a994035d64",
+        "length": 1757,
+        "type": "fingerprint"
+      },
+      "sun.count_words": {
+        "sha256": "74c4314b94909931b6d350312e21ac48c63406cfce20f6e8874d179f6cff9481",
+        "length": 960,
+        "type": "helper"
+      },
+      "sun.scatter_words": {
+        "sha256": "777ea095ce51773171476e90cfc3baa0e2baea41eabe38a256dbf469d7f63f70",
+        "length": 1745,
+        "type": "helper"
+      },
+      "bricker.original": {
+        "sha256": "42d6882c9d7aecdb8932942e90f6fb6bc0883de74da8f079e7ab2649fb1bd25d",
+        "length": 2082,
+        "type": "fingerprint"
+      },
+      "bricker.one_group_code": {
+        "sha256": "fc25f2cb98f34e61e4f4eb12ce3bdac5720f7aa4b42383171f4c76bd4d2ed10a",
+        "length": 2339,
+        "type": "helper"
+      },
+      "bricker.counts": {
+        "sha256": "00d40127ca0b5b6b98aa42f0073d58270e1d4cff1a7646877b05f09e365bb391",
+        "length": 973,
+        "type": "helper"
+      },
+      "bricker.scatter": {
+        "sha256": "b3c15999fc7dbb01d37a2e950e7bd53931f22bed5333d2cfd147bba6cd467fea",
+        "length": 2226,
+        "type": "helper"
+      }
+    },
+    "debug_recorders_removed": true,
+    "shared_p1_enabled_by_launcher": false,
+    "launcher_receipts": 4,
+    "verified_source_files": 180,
+    "patch_sha256": "e9260e601928b5d9bb7f7ae46612f2cbedff51360c128b96d09257bc7113942e"
+  }
+}
