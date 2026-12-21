@@ -106,3 +106,6 @@ builds/cusa04301-contact-physics-20261130/*.patch -text whitespace=-blank-at-eol
 
 builds/cusa04301-sculpt-performance-20261212/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 builds/cusa04301-sculpt-performance-20261212/*.patch -text whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab
+
+builds/cusa04301-intro-audio-20261220/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+builds/cusa04301-intro-audio-20261220/*.patch -text whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab

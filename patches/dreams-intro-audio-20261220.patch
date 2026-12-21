@@ -1,0 +1,39 @@
+diff --git a/src/core/libraries/avplayer/avplayer_source.cpp b/src/core/libraries/avplayer/avplayer_source.cpp
+--- a/src/core/libraries/avplayer/avplayer_source.cpp
++++ b/src/core/libraries/avplayer/avplayer_source.cpp
+@@ -919,7 +919,9 @@
+             return;
+         }
+         while (res >= 0) {
+-            if (!m_use_realtime_clock && m_audio_buffers.Size() == 0 &&
++            // Audio must stay contiguous. Only the guest consumer may remove PCM
++            // frames, even when the logo video uses a real-time clock.
++            if (m_audio_buffers.Size() == 0 &&
+                 !m_audio_buffers_cv.Wait(stop, [this] { return m_audio_buffers.Size() != 0; })) {
+                 break;
+             }
+@@ -939,23 +941,7 @@
+                 }
+             } else {
+                 auto buffer = m_audio_buffers.Pop();
+-                while (!buffer.has_value() && m_use_realtime_clock &&
+-                       !stop.stop_requested()) {
+-                    if (m_audio_frames.Size() > 1 &&
+-                        m_audio_frames.Front().info.timestamp <= CurrentTime()) {
+-                        auto stale_frame = m_audio_frames.Pop();
+-                        buffer.emplace(std::move(stale_frame->buffer));
+-                        break;
+-                    }
+-                    m_audio_buffers_cv.WaitFor(std::chrono::milliseconds(2), [this, &stop] {
+-                        return m_audio_buffers.Size() != 0 || stop.stop_requested();
+-                    });
+-                    buffer = m_audio_buffers.Pop();
+-                }
+-                if (!buffer.has_value()) {
+-                    if (m_use_realtime_clock) {
+-                        continue;
+-                    }
++                if (!buffer) {
+                     break;
+                 }
+                 if (up_frame->format != AV_SAMPLE_FMT_S16) {

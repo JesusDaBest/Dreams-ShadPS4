@@ -1,5 +1,9 @@
 # Build the Dreams source fixes
 
+## December 20 intro audio update
+
+Apply the patches in the [source manifest](../builds/cusa04301-intro-audio-20261220/source-manifest.json) in order. The last patch makes the audio decoder wait for a free buffer during the opening video.
+
 ## December 12 sculpt and rendering update
 
 Apply the patches in the [source manifest](../builds/cusa04301-sculpt-performance-20261212/source-manifest.json) in order. The final patch includes the guarded compute paths, memory transfers, sculpt fixes and controller support. The renderer checks the shader it translates from your game before applying a transformation. Unrecognized versions use the original path.

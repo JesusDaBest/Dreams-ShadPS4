@@ -1,0 +1,31 @@
+{
+  "core_sha256": "9adb6c2a361a0212c41f324a5a78fcc0095d59571e9499b14092267fbf7635ee",
+  "game": "CUSA04301 v2.64",
+  "private_candidate_checks": {
+    "intro_packets": {
+      "20261221T043214682817Z-introaudio": {
+        "received": 53,
+        "discarded": 550,
+        "max_gap_us": 3456609,
+        "first": 171,
+        "last": 12843,
+        "continuous": false
+      },
+      "20261221T043318908732Z-introaudio": {
+        "received": 603,
+        "discarded": 0,
+        "max_gap_us": 23071,
+        "first": 0,
+        "last": 12843,
+        "continuous": true
+      }
+    }
+  },
+  "release_build_checks": {
+    "debug_recorders_removed": true,
+    "shared_p1_enabled_by_launcher": false,
+    "launcher_receipts": 4,
+    "verified_source_files": 180,
+    "patch_sha256": "7f88b2b71049ec3a8a6f0a934341d7dfd10b0c6bf69625cd4b84539a4781302b"
+  }
+}
